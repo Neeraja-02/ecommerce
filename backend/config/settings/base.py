@@ -67,3 +67,15 @@ USE_TZ = True
 STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 TIME_ZONE = env("DJANGO_TIME_ZONE", default="UTC")
+
+DATABASES = {
+    "default": {
+        "ENGINE": "mssql",
+        "NAME": env("DB_NAME"),
+        "HOST": env("DB_HOST"),
+        "OPTIONS": {
+            "driver": "ODBC Driver 18 for SQL Server",
+            "extra_params": env("DB_EXTRA_PARAMS",default=""),
+        },
+    }
+}
